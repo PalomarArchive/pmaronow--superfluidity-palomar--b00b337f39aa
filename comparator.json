@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SFLean.Submission.theorem_1_1",
+    "SFLean.Submission.theorem_1_2",
+    "SFLean.Submission.normal_challenge",
+    "SFLean.Submission.winding_challenge",
+    "SFLean.Submission.winding_tightness"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

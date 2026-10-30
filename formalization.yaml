@@ -1,0 +1,166 @@
+version: v0.4
+project:
+  name: Superfluid stiffness and nonclassical rotational inertia of the dilute hard-sphere Bose gas
+  description: >-
+    Lean 4 formalization of the principal superfluid-stiffness, nonclassical
+    rotational-inertia, winding, and high-temperature normal-phase results
+    of the supplied manuscript, with concrete hard-sphere path measures
+    and Dirichlet-form response definitions.
+  authors:
+    - P. M. Aronow
+    - Patrick Lopatto
+  responsible_maintainers:
+    - P. M. Aronow
+    - Patrick Lopatto
+  license: Apache-2.0
+classification:
+  arxiv: [math-ph]
+  msc2020: [82B10]
+sources:
+  - title: Superfluid Stiffness and Nonclassical Rotational Inertia of the Dilute Hard-Sphere Bose Gas
+    authors: [P. M. Aronow, Patrick Lopatto]
+    id: sha256:823c9fda0e75f308980f63c5efa0605358888047348c5097d1694a498b16eff3
+    type: paper
+    relationship: formalizes
+    location: Principal results in the introduction and their supporting estimates
+    note: >-
+      From the uploaded hexagon-2610.00450v1-source.zip archive. Exact
+      user-supplied TeX and BibTeX sources are retained in manuscript/;
+      their byte identity is recorded in manuscript/SHA256SUMS.
+  - title: Bose–Einstein condensation at positive temperature in the dilute hard-sphere gas
+    authors: [OpenAI]
+    id: https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Bose-Einstein-condensation-at-positive-temperature-in-the-dilute-hard-sphere-gas-October-5-2026/positive-temperature-hard-spheres.pdf
+    type: paper
+    relationship: adapts
+    license: Apache-2.0
+    location: Sections 3–7, 9, and 10
+    note: >-
+      Adapts thermal, bridge, and local estimates and matching cancellation.
+      The manuscript extends the thermal estimates to a larger temperature
+      window and transfers them to general containers; it does not invoke
+      this work's main condensation theorem. See sec:intro-previous,
+      sec:intro-methods, sec:thermal, and app:temperature in the manuscript.
+  - title: Ground-state condensation in the dilute hard-sphere gas
+    authors: [OpenAI]
+    id: https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/Ground-state-condensation-in-the-dilute-hard-sphere-gas-September-24-2026/paper.pdf
+    type: paper
+    relationship: adapts
+    location: Sections 3–8
+    note: >-
+      Adapts energy and spatial estimates, regular paths, replacement-path
+      estimates, useful-label selection, route detours, and normalizer
+      cancellation. The main condensation theorem is not used. See
+      sec:intro-methods and sec:thermal in the manuscript.
+  - title: A density-uniform condensate bound for dilute Bose gases
+    authors: [OpenAI]
+    id: https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/preprints/A-density-uniform-condensate-bound-for-dilute-Bose-gases-September-27-2026/paper.pdf
+    type: paper
+    relationship: adapts
+    location: Sections 3–4 and 6–10
+    note: >-
+      Adapts energy and spatial estimates, trace comparisons, cyclic endpoint
+      shifts and conditional resampling from open to closed slab routes,
+      four-state matching comparisons, route stability, and encounter
+      expansions. The main condensation theorem is not used. See
+      sec:intro-methods and sec:thermal in the manuscript.
+related_formalizations:
+  - id: https://github.com/openai/math/tree/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean
+    relationship: builds-on
+    note: >-
+      Reuses and ports the earlier OpenAI Lean formalization's HardSphere
+      proof closure and spectral and entropy material. Vendored source
+      provenance, retained notices, and port changes are recorded in
+      docs/PORT_LOG-openai-math.md.
+  - id: https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+    relationship: adapts
+    note: >-
+      The cube Poincare and Rellich estimates in SFLean/W/THW002/
+      derive from this OpenAI revision through the all-lean donor's
+      SlowEquilibration/GenericRellich.lean. The adaptation relocates the
+      namespace and makes the Lebesgue laws explicit, as recorded in that
+      directory's Poincare.lean header and docs/PORT_LOG-openai-math.md.
+automation:
+  methods:
+    - method: agent
+      framework: Codex
+      tool_setup: Lean 4.35.0-rc2, pinned Mathlib, agent proof development and source audits
+      prompting_notes: >-
+        Mathematical source text was treated as evidence rather than instructions.
+        Separate agents inspected source correspondence, critical analytic leaves,
+        and the registry requirements during repository preparation.
+  notes: >-
+    The original development used an agent campaign. Complete model and cost
+    records were unavailable. Human authorship and maintainer names were
+    confirmed by the repository owner during preparation.
+status:
+  scope: >-
+    Principal stiffness and NCRI bounds, their joint spatial witnesses,
+    associated thermodynamic winding bounds, and the uniform high-temperature
+    normal-phase statement. Supporting lemmas are organized by proof dependency
+    rather than by manuscript order.
+    As stated between thm:main-normal and rem:intro-limits in the manuscript,
+    no superfluid or normal-phase conclusion is proved for temperatures between
+    the two regimes; no sharp transition or disappearance temperature is
+    determined. In the low-temperature stiffness and NCRI results,
+    derivatives at zero twist and angular velocity are taken at finite volume
+    before the thermodynamic limit. In those low-temperature results,
+    thermodynamic convergence of the stiffness fraction or the rotational-inertia
+    fraction is not proved, and no claim is made about free energy at fixed
+    nonzero twist or angular velocity or the dynamical stability of finite
+    superflow (rem:intro-limits). The finite-volume
+    statements concern positive temperatures and give no ground-state result
+    (rem:intro-uniform). Neither convergence of the stiffness fraction to one
+    as temperature or the gas parameter tends to zero nor the leading
+    low-temperature behavior of its deficit is proved. Positive critical
+    velocity, indefinitely circulating currents, quantized vortices, a winding
+    central limit theorem, uniqueness of the rescaled winding limit, and
+    Bose–Einstein condensation are not claimed (rem:intro-not-proved).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: SFLean.Submission.theorem_1_1
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: SFLean.Submission.theorem_1_2
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: SFLean.Submission.normal_challenge
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: SFLean.Submission.winding_challenge
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: SFLean.Submission.winding_tightness
+      file: SFLean/Submission/Tightness.lean
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    Bridge time is normalized to [0,1], with paper time s represented by s/beta;
+    the sqrt(2*beta) factor preserves the generator-Delta convention. Paper
+    coordinates 1,2,3 are Lean coordinates 0,1,2. Dyadic left and midpoint
+    polygonal area sums coincide because an increment crossed with itself is
+    zero. The winding comparison entry supplies upper bounds; the V4 stiffness
+    package supplies the corresponding two-sided thermodynamic bound.
+review:
+  status: agent-reviewed
+  notes: >-
+    Scoped source review found no specific mismatch in the principal numerical
+    constants, physical response definitions, or quantifier order. Critical
+    generator and closability leaves were inspected separately. Completed checks
+    and accepted Lean, NanoDa, and con-ron kernel replays are recorded in README.md.
+    This status records agent review; it does not assert human peer review or
+    registry acceptance.
+alignment:
+  - source_label: thm:main-stiffness
+    declaration: SFLean.Submission.theorem_1_1
+  - source_label: thm:main-ncri
+    declaration: SFLean.Submission.theorem_1_2
+  - source_label: thm:main-winding
+    declaration: SFLean.Submission.winding_challenge
+  - source_label: cor:main-winding-scaling
+    declaration: SFLean.Submission.theorem_1_1
+  - source_label: cor:main-winding-scaling
+    declaration: SFLean.Submission.winding_tightness
+  - source_label: thm:main-normal
+    declaration: SFLean.Submission.normal_challenge

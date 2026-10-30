@@ -1,0 +1,153 @@
+{
+  "repository": "https://github.com/openai/math",
+  "commit": "1581d4cbdd69a0faf34b2089614fe2a814316a6a",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "file": "SFLean/Full/Entropy/Vendor/CompactSpectral.lean",
+      "source": "lean/OAI/Analysis/QuantumTrace/Basic.lean",
+      "source_lines": "176\u2013290",
+      "source_sha256": "8d7115ae67454b976321a41a7be0051213919cd7b13b6c7d5fe3e1c76c39bd70",
+      "ported_sha256": "d46f3f421ccd5ef99f4172e1aeeb0d7bf1347018410503583923be1b3212306c",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting"
+      ]
+    },
+    {
+      "file": "SFLean/Full/Entropy/Vendor/EntropyBounds.lean",
+      "source": "lean/OAI/Analysis/QuantumTrace/Basic.lean",
+      "source_lines": "429\u2013448, 459\u2013471, 490\u2013507",
+      "source_sha256": "8d7115ae67454b976321a41a7be0051213919cd7b13b6c7d5fe3e1c76c39bd70",
+      "ported_sha256": "381f94390600f0f81e28dd371388a8b907ff6f40de418f6bc1d40f4d1a63015b",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting"
+      ]
+    },
+    {
+      "file": "SFLean/Full/Entropy/Vendor/EntropyOperator.lean",
+      "source": "lean/OAI/Analysis/QuantumTrace/Basic.lean",
+      "source_lines": "292\u2013355, 449\u2013458",
+      "source_sha256": "8d7115ae67454b976321a41a7be0051213919cd7b13b6c7d5fe3e1c76c39bd70",
+      "ported_sha256": "4ee0816f9634dc18d47521f041c0a08d813a877c26e2e6fd0061a1f98db16576",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting"
+      ]
+    },
+    {
+      "file": "SFLean/Full/Entropy/Vendor/GibbsVariational.lean",
+      "source": "lean/OAI/InformationTheory/PhotonNumber/GibbsVariational.lean",
+      "source_lines": "1\u2013292",
+      "source_sha256": "735720c5f58fa39f9f005a4cccf0536850620ad416c033cbac6571c985bcb20f",
+      "ported_sha256": "2b45197b33e59597a53f5116bfa9fe308aa20d36a3e974bec588ea0d7bc53b94",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting",
+        "explicit stochasticity arguments replace the donor record",
+        "scalar cross-entropy bound also retained from QuantumTrace/Basic:475\u2013488"
+      ]
+    },
+    {
+      "file": "SFLean/Full/Entropy/Vendor/LogCompression.lean",
+      "source": "lean/OAI/MathematicalPhysics/PEPSMove/LogCompression.lean",
+      "source_lines": "15\u2013126",
+      "source_sha256": "2964eb8913daf761c44fac8077853a8dfe7c957058e30c271cd27a00a82d4d4d",
+      "ported_sha256": "25ad557a6a00c69b36f36577a4c82031477c0376952e79ad3a8dc5a22a1260ab",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting"
+      ]
+    },
+    {
+      "file": "SFLean/Full/Entropy/Vendor/MatrixDPI.lean",
+      "source": "lean/OAI/MathematicalPhysics/PEPSMove/LogCompression.lean",
+      "source_lines": "269\u2013405",
+      "source_sha256": "2964eb8913daf761c44fac8077853a8dfe7c957058e30c271cd27a00a82d4d4d",
+      "ported_sha256": "76371937ebc274c18cb02edfbaadad04a90f78fbedc2da982da1bdde04fa338e",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting"
+      ]
+    },
+    {
+      "file": "SFLean/Full/Entropy/Vendor/MatrixModular.lean",
+      "source": "lean/OAI/MathematicalPhysics/PEPSMove/LogCompression.lean",
+      "source_lines": "127\u2013268",
+      "source_sha256": "2964eb8913daf761c44fac8077853a8dfe7c957058e30c271cd27a00a82d4d4d",
+      "ported_sha256": "4eee21d94a9e3e4d889dd3828e1e67b6906cd87426dd6d83c1f4b66601046a30",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting"
+      ]
+    },
+    {
+      "file": "SFLean/Full/Entropy/Vendor/PartialTrace.lean",
+      "source": "lean/OAI/MathematicalPhysics/PEPSMove/PartialTrace.lean",
+      "source_lines": "1\u2013195",
+      "source_sha256": "654a177d6a741741aaf0e10a47782a48b31056ca89a93d2132fd46568b4610a6",
+      "ported_sha256": "84413647b53402c8726d137365ee911775b122d1b09711ad5e61192e83969a3b",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting"
+      ]
+    },
+    {
+      "file": "SFLean/Full/Entropy/Vendor/SpectralGibbs.lean",
+      "source": "lean/OAI/Analysis/QuantumTrace/Basic.lean",
+      "source_lines": "752\u2013836, 1360\u20131384, 1386\u20131494",
+      "source_sha256": "8d7115ae67454b976321a41a7be0051213919cd7b13b6c7d5fe3e1c76c39bd70",
+      "ported_sha256": "18c74f0e310ce82b1fc7116c59d1f79a5a0ed6d373ce47b021936e5681c202e8",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting"
+      ]
+    },
+    {
+      "file": "SFLean/Full/Entropy/Vendor/StrongSubadditivity.lean",
+      "source": "lean/OAI/MathematicalPhysics/PEPSMove/StrongSubadditivity.lean",
+      "source_lines": "1\u2013143",
+      "source_sha256": "0ba64db566701f8311724ac040162bae19505e8f1b8a176e15390b176409ac8f",
+      "ported_sha256": "c7d75e047e2714e7f05efbd3549ccf42445a784fb1d7e3231bfaf8a626a5e351",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting"
+      ]
+    },
+    {
+      "file": "SFLean/Full/Entropy/Vendor/TraceBasics.lean",
+      "source": "lean/OAI/Analysis/QuantumTrace/Basic.lean",
+      "source_lines": "12\u2013174",
+      "source_sha256": "8d7115ae67454b976321a41a7be0051213919cd7b13b6c7d5fe3e1c76c39bd70",
+      "ported_sha256": "9210702335b724b2ee7b805c628030e56d6aa57f7df504598ba1f64460c1494f",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting"
+      ]
+    },
+    {
+      "file": "SFLean/Full/Entropy/Vendor/TraceSpectral.lean",
+      "source": "lean/OAI/Analysis/QuantumTrace/Basic.lean",
+      "source_lines": "357\u2013427",
+      "source_sha256": "8d7115ae67454b976321a41a7be0051213919cd7b13b6c7d5fe3e1c76c39bd70",
+      "ported_sha256": "e53312dc716204ac80aaf8410e7b501593f39a638b3234958aec8ee06b68329d",
+      "transformations": [
+        "namespace relocation to SFLean.Full.Entropy.Vendor",
+        "specific Mathlib imports",
+        "dependency pruning/file splitting"
+      ]
+    }
+  ]
+}
